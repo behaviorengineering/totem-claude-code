@@ -1,0 +1,63 @@
+{
+  "name": "totem-claude-code",
+  "publisher": "behaviorengineering",
+  "displayName": "Claude Code",
+  "description": "Totem harness for Claude Code (pinned Agent SDK over ACP)",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/behaviorengineering/totem-claude-code.git"
+  },
+  "main": "./extension.js",
+  "scripts": {
+    "test": "mocha --require ts-node/register \"src/**/*.spec.ts\""
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "totem.claudeCode.ensureSdk",
+        "title": "Install pinned SDK",
+        "category": "Totem"
+      }
+    ],
+    "configuration": {
+      "title": "Totem Claude Code",
+      "properties": {
+        "totem.claudeCode.sdkSource": {
+          "type": "string",
+          "enum": [
+            "pinned",
+            "global"
+          ],
+          "default": "pinned",
+          "description": "Use the pinned SDK this extension installs, or a global npm install."
+        }
+      }
+    },
+    "totemHarnesses": [
+      {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "command": "./wrapper.js",
+        "accountEnv": "CLAUDE_CONFIG_DIR",
+        "controls": [
+          "model"
+        ],
+        "signIn": "./scripts/ensure-and-login.js",
+        "readyFile": ".totem-sdk-ready"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.20",
+    "@types/mocha": "^10.0.10",
+    "chai": "^4.5.0",
+    "mocha": "^11.8.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

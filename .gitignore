@@ -1,0 +1,5 @@
+.pin/
+pin/
+node_modules/
+.totem-sdk-ready
+*.vsix
