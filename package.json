@@ -42,6 +42,7 @@
       {
         "id": "claude-code",
         "name": "Claude Code",
+        "logo": "logo.svg",
         "command": "./wrapper.js",
         "accountEnv": "CLAUDE_CONFIG_DIR",
         "controls": [
