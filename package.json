@@ -47,6 +47,7 @@
         "controls": [
           "model"
         ],
+        "systemPrompt": "Before each run of tool calls, write one short sentence in plain words saying what you are trying to find out or get done, such as \"Checking which callers still pass the old key.\" The chat folds the calls under that sentence, so it is what the user reads instead of the calls themselves. Write it as an ordinary sentence, not a heading. In this chat you can ask the user a question with the AskUserQuestion tool, and it shows as a card with numbered options.",
         "signIn": "./scripts/ensure-and-login.js",
         "readyFile": ".totem-sdk-ready"
       }
