@@ -11,7 +11,7 @@ This VS Code extension is a **Totem harness** only. It contributes `claude-code`
 
 1. Pack a vsix (see below) or download a release artifact.
 2. In Totem, open **Extensions**.
-3. Choose **Install from VSIX…** and pick `totem-claude-code-0.1.0.vsix`.
+3. Choose **Install from VSIX…** and pick `totem-claude-code-0.1.1.vsix`.
 4. On the new chat page, use **Set up a harness…**, pick **Claude Code**, choose a logo colour, and complete sign-in when Totem opens a terminal (`scripts/ensure-and-login.js`).
 
 ## Pack the vsix
@@ -37,6 +37,7 @@ Real `ensureSdk` tests need network unless `TOTEM_SKIP_NPM_ENSURE=1` (they skip 
 | Program | `./wrapper.js` |
 | Sign-in | `./scripts/ensure-and-login.js` (pins SDK, then `claude login` when available) |
 | Ready | `.totem-sdk-ready` on the extension folder |
+| Logo | `logo.svg`, the Claude glyph from [@vscode/codicons](https://github.com/microsoft/vscode-codicons) (CC BY 4.0), drawn in the colour the user picks |
 
 Totem does not ship Claude Code. This extension owns the pinned SDK under `pin/`.
 

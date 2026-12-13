@@ -3,7 +3,7 @@
   "publisher": "behaviorengineering",
   "displayName": "Claude Code",
   "description": "Totem harness for Claude Code (pinned Agent SDK over ACP)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "engines": {
     "vscode": "^1.74.0"
@@ -42,6 +42,7 @@
       {
         "id": "claude-code",
         "name": "Claude Code",
+        "logo": "logo.svg",
         "command": "./wrapper.js",
         "accountEnv": "CLAUDE_CONFIG_DIR",
         "controls": [
