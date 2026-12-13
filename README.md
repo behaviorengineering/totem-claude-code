@@ -11,7 +11,7 @@ This VS Code extension is a **Totem harness** only. It contributes `claude-code`
 
 1. Pack a vsix (see below) or download a release artifact.
 2. In Totem, open **Extensions**.
-3. Choose **Install from VSIX…** and pick `totem-claude-code-0.1.0.vsix`.
+3. Choose **Install from VSIX…** and pick `totem-claude-code-0.1.1.vsix`.
 4. On the new chat page, use **Set up a harness…**, pick **Claude Code**, choose a logo colour, and complete sign-in when Totem opens a terminal (`scripts/ensure-and-login.js`).
 
 ## Pack the vsix
