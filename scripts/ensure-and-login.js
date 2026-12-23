@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { ensureSdk } = require('../src/ensure-sdk');
+const { findClaude } = require('../src/claude-auth');
 
 const extensionRoot = path.join(__dirname, '..');
 const pinRoot = path.join(extensionRoot, 'pin');
@@ -21,15 +22,8 @@ ensureSdk({
 });
 
 function resolveClaudeLogin() {
-    const pinnedBin = path.join(pinRoot, 'node_modules', '.bin', 'claude');
-    if (fs.existsSync(pinnedBin)) {
-        return { command: pinnedBin, args: ['login'] };
-    }
-    const which = spawnSync('which', ['claude'], { encoding: 'utf8' });
-    if (which.status === 0 && which.stdout.trim()) {
-        return { command: which.stdout.trim(), args: ['login'] };
-    }
-    return undefined;
+    const claude = findClaude(pinRoot);
+    return claude ? { command: claude, args: ['login'] } : undefined;
 }
 
 const login = resolveClaudeLogin();

@@ -37,7 +37,11 @@ Real `ensureSdk` tests need network unless `TOTEM_SKIP_NPM_ENSURE=1` (they skip 
 | Program | `./wrapper.js` |
 | Sign-in | `./scripts/ensure-and-login.js` (pins SDK, then `claude login` when available) |
 | Ready | `.totem-sdk-ready` on the extension folder |
+| Status | `./scripts/status.js` (`claude auth status --json`, printed as `{ "signedIn": ..., "account": ... }` with the email Claude Code signed in with) |
+| Sign-out | `./scripts/sign-out.js` (`claude auth logout`) |
 | Logo | `logo.svg`, the Claude glyph from [@vscode/codicons](https://github.com/microsoft/vscode-codicons) (CC BY 4.0), drawn in the colour the user picks |
+
+Totem runs the sign-in, status and sign-out scripts with an instance's folder in `CLAUDE_CONFIG_DIR`, so each instance signs in, reports and signs out on its own account.
 
 Totem does not ship Claude Code. This extension owns the pinned SDK under `pin/`.
 
