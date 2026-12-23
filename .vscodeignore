@@ -3,3 +3,6 @@ src/**/*.spec.ts
 tsconfig.json
 .gitignore
 **/.DS_Store
+pin/node_modules/**
+.totem-sdk-ready
+*.vsix
